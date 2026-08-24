@@ -1,0 +1,15 @@
+# RFIDeas pcProx / pcProx Plus card readers (RDR-####AKU family)
+# Grants the `plugdev` group access to both the raw HID node (for direct
+# feature-report config/queries) and the evdev node (for keystroke capture).
+#
+# Install:  sudo cp 60-rfideas-pcprox.rules /etc/udev/rules.d/
+#           sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Raw HID node -> /dev/hidraw*, plus a stable symlink /dev/pcprox
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c27", MODE="0660", GROUP="plugdev", SYMLINK+="pcprox"
+
+# evdev node (the reader presents as a USB keyboard)
+SUBSYSTEM=="input", ATTRS{idVendor}=="0c27", MODE="0660", GROUP="plugdev", SYMLINK+="input/pcprox-kbd"
+
+# USB device node itself, for libusb-based tools
+SUBSYSTEM=="usb", ATTR{idVendor}=="0c27", MODE="0660", GROUP="plugdev"

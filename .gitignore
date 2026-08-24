@@ -1,0 +1,10 @@
+# Captured card data -- never commit. These contain real credential numbers.
+scans.jsonl
+*.jsonl
+*.jsonl.bak
+cards.txt
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/

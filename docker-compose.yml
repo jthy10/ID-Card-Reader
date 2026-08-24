@@ -1,0 +1,21 @@
+services:
+  card-reader:
+    image: python:3.12-slim
+    container_name: card-reader
+    restart: unless-stopped
+    command: python3 /app/scanserver.py
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./:/app
+      # The reader is reached through /dev. A bind mount (rather than a fixed
+      # --device) keeps working when the reader is unplugged and replugged and
+      # comes back with a different device number.
+      - /dev:/dev
+    device_cgroup_rules:
+      - 'c 234:* rmw'   # hidraw
+    environment:
+      BADGE_PORT: "8090"
+      # Do not lower this. See "The reader cannot be polled fast" in README.md.
+      BADGE_POLL_INTERVAL: "0.5"
+      BADGE_RETRIGGER_GAP: "3.0"
